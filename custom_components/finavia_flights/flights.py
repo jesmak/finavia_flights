@@ -163,8 +163,8 @@ def parse_arrival(flight: ET.Element, language: str) -> Departure | None:
 
     A flight has landed when its status says so or it has a landing time, unless it is cancelled, as a departure has
     left. A landing time is its estimated time, as Finavia's own estimate stays as it was and can be minutes off. The
-    route usually lists where it comes from, but a flight through the airport can list its whole way, the airport
-    itself included (FRA, KTT, EVE landing at Kittilä), so only the legs before the airport count.
+    route lists where the flight has been, so one that lands at the airport again has the airport itself in it (FRA, KTT,
+    EVE landing at Kittilä), and comes from the legs after that.
     """
     text = flight_text(flight)
     line, scheduled, status = text("fltnr"), parse_time(text("sdt")), text("prt")
@@ -173,14 +173,13 @@ def parse_arrival(flight: ET.Element, language: str) -> Departure | None:
     # A cancelled flight hasn't landed, whatever else Finavia's data says, so its landing time doesn't count.
     landing = parse_time(text("act_d")) if status != CANCELLED else None
     estimate = landing or parse_time(text("pest_d"))
-    codes = [text(f"route_{leg}") for leg in LEGS]
     here = text("h_apt")
-    legs = range(1, codes.index(here) + 1) if here and here in codes else LEGS
+    last_here = max((leg for leg in LEGS if here and text(f"route_{leg}") == here), default=0)
     return Departure(
         # A flight through the airport has the same number arriving and leaving, so arrivals have ids of their own.
         id=f"arrival:{scheduled.date().isoformat()}/{line}",
         line=line,
-        headsign=", ".join(leg_names(text, language, legs)) or None,
+        headsign=", ".join(leg_names(text, language, range(last_here + 1, LEGS.stop))) or None,
         scheduled=scheduled,
         estimated=estimate or scheduled,
         realtime=estimate is not None,

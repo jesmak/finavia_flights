@@ -181,8 +181,8 @@ key fetches the departures of Enontekiö, one of the smallest airports.
 Finavia's status codes differ between airports, so statuses are read by their English text instead. Helsinki-Vantaa
 calls a departed flight `DEP` and a cancelled one `CNL`, where the others say `D` and `C`, and an estimate is `DLU`
 leaving and `EST` landing. A flight counts as departed or landed when its status says so or it has an actual time,
-unless it is cancelled, since a small airport's status can stay empty. An arrival's route can list its whole way, the
-airport itself included, and then only the places before the airport are its origin.
+unless it is cancelled, since a small airport's status can stay empty. An arrival's route lists the places the flight
+has been to. When the airport itself is among them, only the places after it are the arrival's origin.
 
 ## Translating
 

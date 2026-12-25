@@ -361,11 +361,11 @@ def landed_at(minute: str, **changes: object) -> dict:
         ("no status, scheduled 40 minutes ago", flight("AY1", "2026-03-14T09:20:00Z", OULU), None),
         ("a gate but no hall", flight("AY1", LATER, OULU, gate="19"), arrival()),
         ("stops on the way", flight("AY1", LATER, UMEA, VAASA), arrival(headsign="Uumaja, Vaasa")),
-        ("a route that starts at the airport itself", flight("AY1", LATER, OULU, IVALO, airport="OUL"), arrival(headsign=None)),
+        ("back where it started", flight("AY1", LATER, OULU, IVALO, airport="OUL"), arrival(headsign="Ivalo")),
         (
-            "through the airport itself",
+            "at the airport for the second time",
             flight("AY1", LATER, FRANKFURT, KITTILA_HERE, EVENES, airport="KTT"),
-            arrival(headsign="Frankfurt"),
+            arrival(headsign="Harstad/Narvik"),
         ),
     ],
 )
